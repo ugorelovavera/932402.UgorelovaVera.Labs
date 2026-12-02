@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToDo — трекер задач</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div>
+      <h1>Мои задачи</h1>
+      <p>Сделал дело - гуляй смело.</p>
+    </div>
+    <div class="header__actions">
+      <button class="btn" id="themeToggle" aria-label="Переключить тему">Тема</button>
+      <button class="btn btn--primary" id="addBtn">+ Задача</button>
+    </div>
+  </header>
+
+  <section class="progress" aria-label="Прогресс выполнения">
+    <div class="progress__label">
+      <span>Выполнено</span>
+      <span id="progressText">0 из 0 (0%)</span>
+    </div>
+    <div class="progress__track" id="progressTrack" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+      <div class="progress__fill" id="progressFill" style="width: 0%"></div>
+    </div>
+  </section>
+
+  <form class="filters" id="filtersForm">
+    <select name="status" id="filterStatus" aria-label="Фильтр по статусу">
+      <option value="">Все статусы</option>
+      <option value="pending">Не выполнено</option>
+      <option value="in_progress">В работе</option>
+      <option value="done">Готово</option>
+    </select>
+    <select name="priority" id="filterPriority" aria-label="Фильтр по приоритету">
+      <option value="">Все приоритеты</option>
+      <option value="low">Низкий</option>
+      <option value="medium">Средний</option>
+      <option value="high">Высокий</option>
+    </select>
+    <select name="sort" id="filterSort" aria-label="Сортировка">
+      <option value="desc">Сначала новые</option>
+      <option value="asc">Сначала старые</option>
+    </select>
+    <button class="btn" type="submit">Применить</button>
+  </form>
+
+  <main>
+    <div class="grid" id="grid"></div>
+    <p id="emptyMsg" style="color:var(--muted); display:none">Задач нет. Добавьте первую.</p>
+  </main>
+
+  <footer class="footer">
+    Кто не работает, тот не ест.
+  </footer>
+</div>
+
+<dialog id="taskDialog">
+  <form id="taskForm" method="dialog">
+    <h2 id="dialogTitle" style="margin:0">Новая задача</h2>
+    <input type="hidden" id="taskId" value="">
+    <label>Заголовок <input id="taskTitle" required maxlength="200"></label>
+    <label>Описание <textarea id="taskDesc" rows="3" maxlength="1000"></textarea></label>
+    <label>Приоритет
+      <select id="taskPriority">
+        <option value="low">Низкий</option>
+        <option value="medium" selected>Средний</option>
+        <option value="high">Высокий</option>
+      </select>
+    </label>
+    <label>Статус
+      <select id="taskStatus">
+        <option value="pending" selected>Ожидает</option>
+        <option value="in_progress">В работе</option>
+        <option value="done">Готово</option>
+      </select>
+    </label>
+    <p class="error-msg" id="formError" role="alert"></p>
+    <menu>
+      <button class="btn" type="button" id="cancelBtn">Отмена</button>
+      <button class="btn btn--primary" type="submit" id="saveBtn">Сохранить</button>
+    </menu>
+  </form>
+</dialog>
+<script src="logic.js" defer></script>
+</body>
+</html>
