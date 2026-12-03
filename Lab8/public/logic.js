@@ -18,7 +18,6 @@
   const statusLabel = { pending: 'Ожидает', in_progress: 'В работе', done: 'Готово' };
   const priorityLabel = { low: 'Низкий', medium: 'Средний', high: 'Высокий' };
 
-  // ---------- Тема ----------
   const saved = localStorage.getItem('theme');
   if (saved) root.setAttribute('data-theme', saved);
   document.getElementById('themeToggle').addEventListener('click', () => {
@@ -27,7 +26,6 @@
     localStorage.setItem('theme', next);
   });
 
-  // ---------- Рендер ----------
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -71,7 +69,6 @@
     progressTrack.setAttribute('aria-valuenow', percent);
   }
 
-  // ---------- Загрузка с API ----------
   async function loadTasks() {
     const params = new URLSearchParams({
       status: document.getElementById('filterStatus').value,
@@ -99,7 +96,6 @@
     loadTasks();
   });
 
-  // ---------- Модальное окно ----------
   function openDialog(task) {
     errorEl.textContent = '';
     if (task) {
