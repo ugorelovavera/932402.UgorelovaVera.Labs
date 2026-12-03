@@ -40,7 +40,7 @@ DELETE	/api/tasks/:id	удалить задачу	{"message":"Task deleted"} / 4
 curl http://localhost:3000/api/tasks
 
 # Создать
-curl -X POST http://localhost:3000/api/tasks \ -H "Content-Type: application/json" \ -d "{\"title\":\"Лабораторная\" \"description\":\"Сделать CRUD\"}"
+curl -X POST http://localhost:3000/api/tasks -H "Content-Type: application/json" -d "{\"title\":\"Лабораторная\",\"description\":\"Сделать CRUD\"}"
 
 # Обновить
 curl -X PUT http://localhost:3000/api/tasks/1 -H "Content-Type: application/json" -d "{\"completed\":true}"
