@@ -1,7 +1,11 @@
 ## Лабораторная работа №7. Работа с базой данных (SQLite) и CRUD-операции
-Вариант 1
+Вариант 1. Тема «Задачи» (управление задачами с сортировкой)
 Цель: изучить основы работы с реляционными БД, выполнить CRUD-операции и
-интегрировать их с Express
+интегрировать их с Express.
+Задание:
+Создать базу данных SQLite и таблицу (например, tasks или users).
+Написать функции для создания, чтения, обновления и удаления записей.
+Интегрировать эти функции в Express-маршруты (например, /api/tasks ).
 
 ## Технологии
 
@@ -39,11 +43,16 @@ DELETE	/api/tasks/:id	удалить задачу	{"message":"Task deleted"} / 4
 # Все задачи
 curl http://localhost:3000/api/tasks
 
+
 # Создать
 curl -X POST http://localhost:3000/api/tasks -H "Content-Type: application/json" -d "{\"title\":\"Лабораторная\",\"description\":\"Сделать CRUD\"}"
 
 # Обновить
 curl -X PUT http://localhost:3000/api/tasks/1 -H "Content-Type: application/json" -d "{\"completed\":true}"
 
+
 # Удалить
 curl -X DELETE http://localhost:3000/api/tasks/1
+
+# Пример работы
+![alt text](image.png)
